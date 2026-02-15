@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LPQ Daarun Najah - Lembaga Pendidikan Al-Qur'an yang membentuk generasi berakhlak mulia dan cinta Al-Qur'an">
+  <meta name="keywords" content="LPQ, Daarun Najah, Pendidikan Al-Quran, Tuban, Bangilan">
+  <title>LPQ Daarun Najah - Mendidik Generasi Qur'ani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B5E20',
+                        'primary-dark': '#145218',
+                        'primary-light': '#2E7D32',
+                        accent: '#C9A227',
+                        'accent-light': '#D4B33D',
+                        cream: '#FDF8F3',
+                        'cream-dark': '#F5EFE6'
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0d1f14 0%, #1a3a2a 50%, #0d1f14 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0d1f14;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #2E7D32;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C9A227;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 280px;
+            background: linear-gradient(180deg, #0a2818 0%, #051a0f 100%);
+            z-index: 1000;
+            transition: transform 0.3s ease, width 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+        
+        .sidebar-logo {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(201,162,39,0.2);
+        }
+        
+        .sidebar-logo img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+        
+        .sidebar-logo h2 {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        
+        .sidebar-logo span {
+            color: #C9A227;
+        }
+        
+        .sidebar-menu {
+            padding: 1.5rem 0;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(224,224,224,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            gap: 1rem;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: rgba(46,125,50,0.2);
+            color: #C9A227;
+            border-left-color: #C9A227;
+        }
+        
+        .menu-item i {
+            width: 24px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .menu-item span {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            min-height: 100%;
+            transition: margin-left 0.3s ease;
+        }
+        
+        .main-content.expanded {
+            margin-left: 0;
+        }
+        
+        .menu-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: #1B5E20;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(27,94,32,0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle:hover {
+            background: #145218;
+            transform: scale(1.05);
+        }
+        
+        .hero {
+            position: relative;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://i.imgur.com/4LoM0Dn.png') center/cover no-repeat;
+            padding: 4rem 2rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(13,31,20,0.85);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .hero h1 span {
+            color: #C9A227;
+        }
+        
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #C9A227 0%, #D4B33D 100%);
+            color: #1B5E20;
+            box-shadow: 0 4px 20px rgba(201,162,39,0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201,162,39,0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(201,162,39,0.15);
+            color: #C9A227;
+            border: 2px solid rgba(201,162,39,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(201,162,39,0.25);
+            border-color: #C9A227;
+            transform: translateY(-3px);
+        }
+        
+        .section {
+            padding: 5rem 2rem;
+        }
+        
+        .section-light {
+            background: #1a3a2a;
+        }
+        
+        .section-cream {
+            background: #0d1f14;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            color: #C9A227;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #C9A227, #2E7D32);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: #254a38;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(201,162,39,0.2);
+            border-color: rgba(201,162,39,0.5);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #C9A227;
+            font-size: 1.75rem;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+        }
+        
+        .card h3 {
+            color: #e0e0e0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        
+        .card p {
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .program-card {
+            background: #254a38;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(201,162,39,0.15);
+            border-color: rgba(201,162,39,0.5);
+        }
+        
+        .program-image {
+            height: 200px;
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #C9A227;
+        }
+        
+        .program-content {
+            padding: 2rem;
+        }
+        
+        .program-content h3 {
+            color: #e0e0e0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .program-content p {
+            color: #b0b0b0;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .program-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .feature-tag {
+            background: rgba(201,162,39,0.15);
+            color: #C9A227;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        /* Gallery Filter */
+        .gallery-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .gallery-filter {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid #C9A227;
+            background: transparent;
+            color: #C9A227;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gallery-filter.active {
+            background: #C9A227;
+            color: #1B5E20;
+        }
+        
+        .gallery-filter:hover {
+            transform: translateY(-2px);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .gallery-item {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+            border-radius: 16px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 40px rgba(201,162,39,0.25);
+        }
+        
+        .gallery-item::after {
+            content: attr(data-title);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .gallery-item.hidden {
+            display: none;
+        }
+        
+        .visi-misi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .visi-card, .misi-card {
+            background: #254a38;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .visi-card::before, .misi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #C9A227, #2E7D32);
+        }
+        
+        .visi-card h3, .misi-card h3 {
+            color: #C9A227;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .visi-card p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .misi-list {
+            list-style: none;
+        }
+        
+        .misi-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+        
+        .misi-list li i {
+            color: #C9A227;
+            margin-top: 0.25rem;
+        }
+        
+        .pengajar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pengajar-card {
+            background: #254a38;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .pengajar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(201,162,39,0.2);
+            border-color: rgba(201,162,39,0.5);
+        }
+        
+        .pengajar-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: #C9A227;
+            box-shadow: 0 8px 25px rgba(201,162,39,0.2);
+        }
+        
+        .pengajar-card h3 {
+            color: #e0e0e0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pengajar-card .role {
+            color: #C9A227;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .pengajar-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+        
+        .pendaftaran-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .pendaftaran-info {
+            background: #254a38;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .pendaftaran-info h3 {
+            color: #C9A227;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .syarat-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .syarat-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #b0b0b0;
+        }
+        
+        .syarat-list li i {
+            color: #2E7D32;
+            margin-top: 0.25rem;
+        }
+        
+        .alur-pendaftaran {
+            background: rgba(46,125,50,0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .alur-pendaftaran h4 {
+            color: #C9A227;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alur-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #b0b0b0;
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: #C9A227;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .pendaftaran-cta {
+            background: linear-gradient(135deg, #1B5E20 0%, #0d2818 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(201,162,39,0.3);
+        }
+        
+        .pendaftaran-cta h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #C9A227;
+        }
+        
+        .pendaftaran-cta p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .kontak-info {
+            background: #254a38;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .kontak-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .kontak-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .kontak-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C9A227;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .kontak-item h4 {
+            color: #C9A227;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .kontak-item p, .kontak-item a {
+            color: #b0b0b0;
+            text-decoration: none;
+        }
+        
+        .kontak-item a:hover {
+            color: #C9A227;
+        }
+        
+        .kontak-map {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .kontak-map iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(46,125,50,0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C9A227;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(46,125,50,0.3);
+        }
+        
+        .social-link:hover {
+            background: #C9A227;
+            color: #1B5E20;
+            transform: translateY(-3px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0a2818 0%, #051a0f 100%);
+            color: #e0e0e0;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(201,162,39,0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+        
+        .footer-logo h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #e0e0e0;
+        }
+        
+        .footer-logo span {
+            color: #C9A227;
+        }
+        
+        .footer-brand p {
+            color: #a0a0a0;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(46,125,50,0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C9A227;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .footer-social a:hover {
+            background: #C9A227;
+            color: #1B5E20;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #C9A227;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: #C9A227;
+            padding-left: 0.5rem;
+        }
+        
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #a0a0a0;
+        }
+        
+        .footer-contact-item i {
+            color: #C9A227;
+            margin-top: 0.25rem;
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201,162,39,0.2);
+            text-align: center;
+            color: #707070;
+        }
+        
+        .floating-wa {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+        }
+        
+        .floating-wa a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.75rem;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .floating-wa a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(37,211,102,0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(37,211,102,0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .profil-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .profil-image {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+            box-shadow: 0 15px 50px rgba(27,94,32,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profil-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .profil-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .profil-text h3 {
+            color: #C9A227;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profil-text p {
+            color: #b0b0b0;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+        
+        .profil-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(46,125,50,0.2);
+            border-radius: 16px;
+            border: 1px solid rgba(201,162,39,0.3);
+        }
+        
+        .stat-item .number {
+            color: #C9A227;
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+        }
+        
+        .stat-item .label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .sidebar-overlay.show {
+            display: block;
+            opacity: 1;
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: #2E7D32;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 10000;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .toast.show {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .profil-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .profil-image {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+            
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .visi-misi-grid, .pendaftaran-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .profil-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat-item {
+                padding: 1rem;
+            }
+            
+            .stat-item .number {
+                font-size: 1.5rem;
+            }
+            
+            .floating-wa {
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+            
+            .floating-wa a {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+            
+            .gallery-filters {
+                flex-direction: column;
+            }
+            
+            .gallery-filter {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full">
+   <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toast-message">Berhasil!</span>
+   </div><button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu"> <i class="fas fa-bars"></i> </button>
+   <div class="sidebar-overlay" id="sidebarOverlay"></div>
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><img src="https://i.imgur.com/QLzusTH.png" alt="Logo LPQ Daarun Najah" loading="lazy" onerror="this.style.background='#2E7D32'; this.alt='Logo';">
+     <h2>LPQ <span>Daarun Najah</span></h2>
+    </div>
+    <nav class="sidebar-menu"><a href="#beranda" class="menu-item active" data-section="beranda"> <i class="fas fa-home"></i> <span>Beranda</span> </a> <a href="#profil" class="menu-item" data-section="profil"> <i class="fas fa-building"></i> <span>Profil</span> </a> <a href="#visi-misi" class="menu-item" data-section="visi-misi"> <i class="fas fa-bullseye"></i> <span>Visi &amp; Misi</span> </a> <a href="#program" class="menu-item" data-section="program"> <i class="fas fa-book-quran"></i> <span>Program</span> </a> <a href="#galeri" class="menu-item" data-section="galeri"> <i class="fas fa-images"></i> <span>Galeri</span> </a> <a href="#pengajar" class="menu-item" data-section="pengajar"> <i class="fas fa-chalkboard-teacher"></i> <span>Pengajar</span> </a> <a href="https://forms.gle/5CtwniG2YDLBnw5W9" class="menu-item" target="_blank" rel="noopener"> <i class="fas fa-user-plus"></i> <span>Pendaftaran</span> </a> <a href="#kontak" class="menu-item" data-section="kontak"> <i class="fas fa-envelope"></i> <span>Kontak</span> </a>
+    </nav>
+   </aside>
+   <main class="main-content" id="mainContent"><!-- Hero Section -->
+    <section id="beranda" class="hero">
+     <div class="hero-content"><img src="https://i.imgur.com/QLzusTH.png" alt="Logo LPQ Daarun Najah" class="hero-logo" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #1B5E20, #2E7D32)'; this.style.borderRadius='50%'; this.alt='Logo';">
+      <h1 id="hero-title">LPQ <span>Daarun Najah</span></h1>
+      <p id="hero-subtitle">Lembaga Pendidikan Al-Qur'an yang membentuk generasi berakhlak mulia dan cinta Al-Qur'an. Mendidik generasi Qur'ani dengan metode pembelajaran modern dan akhlak Islami.</p>
+      <div class="hero-buttons"><a href="https://forms.gle/5CtwniG2YDLBnw5W9" class="btn btn-primary" target="_blank" rel="noopener"> <i class="fas fa-user-plus"></i> Daftar Sekarang </a> <a href="https://wa.me/" class="btn btn-secondary" target="_blank" rel="noopener"> <i class="fab fa-whatsapp"></i> Hubungi Kami </a>
+      </div>
+     </div>
+    </section><!-- Profil Section -->
+    <section id="profil" class="section section-light">
+     <div class="container">
+      <div class="section-title">
+       <h2>Profil Lembaga</h2>
+       <p>Mengenal lebih dekat LPQ Daarun Najah</p>
+      </div>
+      <div class="profil-content">
+       <div class="profil-image fade-in"><img src="https://i.imgur.com/4LoM0Dn.png" alt="LPQ Daarun Najah" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)'; this.style.display='none';">
+       </div>
+       <div class="profil-text">
+        <h3>Tentang LPQ Daarun Najah</h3>
+        <p>LPQ Daarun Najah adalah Lembaga Pendidikan Al-Qur'an yang berlokasi di Dusun Tawun, Desa Kumpulrejo, Kecamatan Bangilan, Kabupaten Tuban. Didirikan dengan semangat untuk mencetak generasi yang mencintai Al-Qur'an dan berakhlak mulia.</p>
+        <p>Dengan kurikulum yang terstruktur dan tenaga pengajar yang kompeten, kami berkomitmen untuk memberikan pendidikan Al-Qur'an yang berkualitas bagi santri dari berbagai usia.</p>
+        <p>Metode pembelajaran yang kami gunakan menggabungkan pendekatan tradisional dengan inovasi modern, sehingga proses belajar mengajar menjadi lebih efektif dan menyenangkan.</p>
+        <div class="profil-stats">
+         <div class="stat-item"><span class="number">100+</span> <span class="label">Santri Aktif</span>
+         </div>
+         <div class="stat-item"><span class="number">11</span> <span class="label">Pengajar</span>
+         </div>
+         <div class="stat-item"><span class="number">5+</span> <span class="label">Tahun</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Visi Misi Section -->
+    <section id="visi-misi" class="section section-cream">
+     <div class="container">
+      <div class="section-title">
+       <h2>Visi &amp; Misi</h2>
+       <p>Landasan dan tujuan pendidikan kami</p>
+      </div>
+      <div class="visi-misi-grid">
+       <div class="visi-card fade-in">
+        <h3><i class="fas fa-eye"></i> Visi</h3>
+        <p>Menjadi lembaga pendidikan Al-Qur'an terkemuka yang melahirkan generasi Qur'ani, berakhlak mulia, cerdas, dan berwawasan luas, serta mampu mengamalkan nilai-nilai Al-Qur'an dalam kehidupan sehari-hari.</p>
+       </div>
+       <div class="misi-card fade-in delay-1">
+        <h3><i class="fas fa-tasks"></i> Misi</h3>
+        <ul class="misi-list">
+         <li><i class="fas fa-check-circle"></i> <span>Menyelenggarakan pendidikan Al-Qur'an dengan metode pembelajaran yang efektif dan menyenangkan</span></li>
+         <li><i class="fas fa-check-circle"></i> <span>Membentuk karakter santri yang berakhlakul karimah sesuai tuntunan Rasulullah SAW</span></li>
+         <li><i class="fas fa-check-circle"></i> <span>Mengembangkan kemampuan baca tulis Al-Qur'an dengan tajwid yang benar</span></li>
+         <li><i class="fas fa-check-circle"></i> <span>Menanamkan kecintaan terhadap Al-Qur'an sejak dini</span></li>
+         <li><i class="fas fa-check-circle"></i> <span>Mempersiapkan generasi yang mampu menghafal dan mengamalkan Al-Qur'an</span></li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </section><!-- Program Section -->
+    <section id="program" class="section section-light">
+     <div class="container">
+      <div class="section-title">
+       <h2>Program Unggulan</h2>
+       <p>Program pembelajaran yang kami tawarkan</p>
+      </div>
+      <div class="programs-grid">
+       <div class="program-card fade-in">
+        <div class="program-image"><i class="fas fa-book-open"></i>
+        </div>
+        <div class="program-content">
+         <h3>Baca Tulis Al-Qur'an</h3>
+         <p>Program dasar untuk mempelajari cara membaca dan menulis huruf Al-Qur'an dengan benar sesuai kaidah tajwid. Cocok untuk pemula dari berbagai usia.</p>
+         <div class="program-features"><span class="feature-tag">Tajwid Dasar</span> <span class="feature-tag">Makhorijul Huruf</span> <span class="feature-tag">Qiro'ah</span>
+         </div>
+        </div>
+       </div>
+       <div class="program-card fade-in delay-1">
+        <div class="program-image" style="background: linear-gradient(135deg, #C9A227 0%, #D4B33D 100%);"><i class="fas fa-feather-alt"></i>
+        </div>
+        <div class="program-content">
+         <h3>Nadzom Taman Petunjuk</h3>
+         <p>Program pembelajaran nadzom (syair) yang berisi petunjuk dan nasihat keagamaan. Santri akan menghafal dan memahami makna dari setiap bait nadzom.</p>
+         <div class="program-features"><span class="feature-tag">Hafalan Nadzom</span> <span class="feature-tag">Pemahaman Makna</span> <span class="feature-tag">Akhlak Islami</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Galeri Section -->
+    <section id="galeri" class="section section-cream">
+     <div class="container">
+      <div class="section-title">
+       <h2>Galeri Kegiatan</h2>
+       <p>Dokumentasi kegiatan dan aktivitas santri</p>
+      </div>
+      <div class="gallery-filters"><button class="gallery-filter active" data-filter="all">Semua</button> <button class="gallery-filter" data-filter="sholat">Sholat Berjamaah</button> <button class="gallery-filter" data-filter="belajar">Belajar Mengajar</button> <button class="gallery-filter" data-filter="ziarah">Ziarah Maqbaroh</button> <button class="gallery-filter" data-filter="lomba">Prestasi Santri</button>
+      </div>
+      <div class="gallery-grid"><!-- Sholat Ashar Berjamaah -->
+       <div class="gallery-item fade-in gallery-image" data-filter="sholat" data-title="Sholat Ashar Berjamaah"><img src="https://i.imgur.com/K8J4E5s.png" alt="Sholat Ashar Berjamaah 1" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-1 gallery-image" data-filter="sholat" data-title="Sholat Ashar Berjamaah"><img src="https://i.imgur.com/co0nhQY.png" alt="Sholat Ashar Berjamaah 2" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-2 gallery-image" data-filter="sholat" data-title="Sholat Ashar Berjamaah"><img src="https://i.imgur.com/lXyIBIc.jpeg" alt="Sholat Ashar Berjamaah 3" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-3 gallery-image" data-filter="sholat" data-title="Sholat Ashar Berjamaah"><img src="https://i.imgur.com/XPeHted.jpeg" alt="Sholat Ashar Berjamaah 4" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div><!-- Suasana Belajar Mengajar -->
+       <div class="gallery-item fade-in delay-4 gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/yUUx43y.png" alt="Belajar Mengajar 1" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/ws15tAc.png" alt="Belajar Mengajar 2" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-1 gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/WwN8yDY.png" alt="Belajar Mengajar 3" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-2 gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/cXudvVE.png" alt="Belajar Mengajar 4" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-3 gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/HdMtVtd.png" alt="Belajar Mengajar 5" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-4 gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/Nms3FtV.png" alt="Belajar Mengajar 6" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in gallery-image" data-filter="belajar" data-title="Suasana Belajar Mengajar"><img src="https://i.imgur.com/OglnkFE.png" alt="Belajar Mengajar 7" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div><!-- Ziarah Maqbaroh -->
+       <div class="gallery-item fade-in delay-1 gallery-image" data-filter="ziarah" data-title="Ziarah Maqbaroh"><img src="https://i.imgur.com/4qxyC45.jpeg" alt="Ziarah Maqbaroh 1" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-2 gallery-image" data-filter="ziarah" data-title="Ziarah Maqbaroh"><img src="https://i.imgur.com/b661fc5.jpeg" alt="Ziarah Maqbaroh 2" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-3 gallery-image" data-filter="ziarah" data-title="Ziarah Maqbaroh"><img src="https://i.imgur.com/FFQSfb5.jpeg" alt="Ziarah Maqbaroh 3" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-4 gallery-image" data-filter="ziarah" data-title="Ziarah Maqbaroh"><img src="https://i.imgur.com/NCzDhKO.jpeg" alt="Ziarah Maqbaroh 4" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div><!-- Lomba dan Prestasi Santri -->
+       <div class="gallery-item fade-in gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/aSs3qRr.jpeg" alt="Lomba dan Prestasi 1" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-1 gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/CYgXOQQ.jpeg" alt="Lomba dan Prestasi 2" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-2 gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/L81EdVo.jpeg" alt="Lomba dan Prestasi 3" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-3 gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/ZLQt66G.jpeg" alt="Lomba dan Prestasi 4" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-4 gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/2MCKS11.jpeg" alt="Lomba dan Prestasi 5" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/vyc6KJY.jpeg" alt="Lomba dan Prestasi 6" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-1 gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/1ZX5BvK.jpeg" alt="Lomba dan Prestasi 7" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+       <div class="gallery-item fade-in delay-2 gallery-image" data-filter="lomba" data-title="Lomba dan Prestasi Santri"><img src="https://i.imgur.com/br1xEw6.jpeg" alt="Lomba dan Prestasi 8" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.style.background='#2E7D32'; this.style.display='none';">
+       </div>
+      </div>
+     </div>
+    </section><!-- Pengajar Section -->
+    <section id="pengajar" class="section section-light">
+     <div class="container">
+      <div class="section-title">
+       <h2>Dewan Pengajar</h2>
+       <p>Tenaga pengajar yang berpengalaman dan kompeten</p>
+      </div>
+      <div class="pengajar-grid">
+       <div class="pengajar-card fade-in">
+        <div class="pengajar-avatar"><i class="fas fa-user-tie"></i>
+        </div>
+        <h3>Ustadz Suliswanto</h3>
+        <p class="role">Pimpinan &amp; Pengajar Senior</p>
+        <p>Memimpin lembaga dengan dedikasi tinggi dan pengalaman mengajar Al-Qur'an yang luas.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-1">
+        <div class="pengajar-avatar"><i class="fas fa-user-tie"></i>
+        </div>
+        <h3>Ustadz Ainoen</h3>
+        <p class="role">Sekretaris &amp; Pengajar Nadzom</p>
+        <p>Ahli dalam Nadzom Taman Petunjuk dan mengelola administrasi lembaga dengan profesional.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-2">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Yulviani Ni'mah</h3>
+        <p class="role">Bendahara &amp; Pengajar</p>
+        <p>Mengelola keuangan lembaga dan mengajar Tahsin, Tahfidz, serta Baca Tulis Al-Qur'an.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-3">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Khanifah</h3>
+        <p class="role">Pengajar</p>
+        <p>Mengajar Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an dengan metode yang menyenangkan.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-4">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Siti Mahmudah</h3>
+        <p class="role">Pengajar</p>
+        <p>Berpengalaman dalam membimbing santri Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-1">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Tasrikah</h3>
+        <p class="role">Pengajar</p>
+        <p>Mengajar Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an dengan penuh dedikasi.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-2">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Endrik Setyawati</h3>
+        <p class="role">Pengajar</p>
+        <p>Membimbing santri dalam Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-3">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Rifatun Kasanah</h3>
+        <p class="role">Pengajar</p>
+        <p>Mengajar Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an dengan sabar dan ikhlas.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-4">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Ainur Rosyidah</h3>
+        <p class="role">Pengajar</p>
+        <p>Berdedikasi dalam mengajar Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an kepada santri.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-1">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Kusmirah</h3>
+        <p class="role">Pengajar</p>
+        <p>Mengajar Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an dengan metode pembelajaran yang efektif.</p>
+       </div>
+       <div class="pengajar-card fade-in delay-2">
+        <div class="pengajar-avatar"><i class="fas fa-user"></i>
+        </div>
+        <h3>Ustadzah Nurhidayah</h3>
+        <p class="role">Pengajar</p>
+        <p>Membimbing santri dalam Tahsin, Tahfidz, dan Baca Tulis Al-Qur'an dengan penuh kasih sayang.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Pendaftaran Section -->
+    <section id="pendaftaran" class="section section-cream">
+     <div class="container">
+      <div class="section-title">
+       <h2>Pendaftaran Santri</h2>
+       <p>Bergabunglah bersama kami</p>
+      </div>
+      <div class="pendaftaran-content">
+       <div class="pendaftaran-info">
+        <h3>Persyaratan Pendaftaran</h3>
+        <ul class="syarat-list">
+         <li><i class="fas fa-check"></i> <span>Fotokopi Kartu Keluarga (1 lembar)</span></li>
+         <li><i class="fas fa-check"></i> <span>Fotokopi Akta Kelahiran (1 lembar)</span></li>
+         <li><i class="fas fa-check"></i> <span>Mengisi formulir pendaftaran online</span></li>
+         <li><i class="fas fa-check"></i> <span>Bersedia mengikuti tata tertib lembaga</span></li>
+        </ul>
+        <div class="alur-pendaftaran">
+         <h4><i class="fas fa-route"></i> Alur Pendaftaran</h4>
+         <div class="alur-step"><span class="step-number">1</span> <span>Isi formulir online</span>
+         </div>
+         <div class="alur-step"><span class="step-number">2</span> <span>Verifikasi data oleh admin</span>
+         </div>
+         <div class="alur-step"><span class="step-number">3</span> <span>Konfirmasi melalui WhatsApp</span>
+         </div>
+         <div class="alur-step"><span class="step-number">4</span> <span>Serahkan berkas fisik</span>
+         </div>
+         <div class="alur-step"><span class="step-number">5</span> <span>Mulai pembelajaran</span>
+         </div>
+        </div>
+       </div>
+       <div class="pendaftaran-cta">
+        <h3>📚 Daftar Sekarang!</h3>
+        <p>Jangan lewatkan kesempatan untuk menjadi bagian dari keluarga besar LPQ Daarun Najah. Buka pintu ilmu bagi putra-putri Anda.</p><a href="https://forms.gle/5CtwniG2YDLBnw5W9" class="btn btn-primary" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #C9A227 0%, #D4B33D 100%); color: #1B5E20;"> <i class="fas fa-external-link-alt"></i> Isi Formulir Pendaftaran </a>
+       </div>
+      </div>
+     </div>
+    </section><!-- Kontak Section -->
+    <section id="kontak" class="section section-light">
+     <div class="container">
+      <div class="section-title">
+       <h2>Hubungi Kami</h2>
+       <p>Jangan ragu untuk menghubungi kami</p>
+      </div>
+      <div class="kontak-grid">
+       <div class="kontak-info">
+        <div class="kontak-item">
+         <div class="kontak-icon"><i class="fas fa-map-marker-alt"></i>
+         </div>
+         <div>
+          <h4>Alamat</h4>
+          <p>Dusun Tawun, Desa Kumpulrejo,<br>
+           Kecamatan Bangilan, Kabupaten Tuban</p>
+         </div>
+        </div>
+        <div class="kontak-item">
+         <div class="kontak-icon"><i class="fab fa-whatsapp"></i>
+         </div>
+         <div>
+          <h4>WhatsApp</h4><a href="https://wa.me/6285608569353" target="_blank" rel="noopener">Klik untuk menghubungi</a>
+         </div>
+        </div>
+        <div class="kontak-item">
+         <div class="kontak-icon"><i class="fas fa-envelope"></i>
+         </div>
+       <div>
+		<h4>Email</h4>
+		<a href="mailto:daarunnajahkumpulrejo@gmail.com?subject=Permohonan%20Informasi%20LPQ%20Daarun%20Najah&body=Assalamu%27alaikum%20Warahmatullahi%20Wabarakatuh,%0A%0ASaya%20ingin%20memperoleh%20informasi%20lebih%20lanjut%20mengenai%20LPQ%20Daarun%20Najah.%0A%0ATerima%20kasih.">
+		Email Resmi LPQ
+		</a>
+		</div>
+        <div class="kontak-item">
+         <div class="kontak-icon"><i class="fas fa-clock"></i>
+         </div>
+         <div>
+          <h4>Jam Operasional</h4>
+          <p>Senin - Sabtu: 07.00 - 17.00 WIB<br>
+           Minggu: Libur</p>
+         </div>
+        </div>
+        <div class="social-links"><a href="https://wa.me/6285608569353" class="social-link" target="_blank" rel="noopener" title="WhatsApp"> <i class="fab fa-whatsapp"></i> </a> <a href="https://youtube.com/@gubukmediadaarunnajah?si=S2wOFfBnjEi8Xo-h" class="social-link" target="_blank" rel="noopener" title="YouTube"> <i class="fab fa-youtube"></i> </a> <a href="https://www.tiktok.com/@gubukmediadaarunnajah_?is_from_webapp=1&amp;sender_device=pc" class="social-link" target="_blank" rel="noopener" title="TikTok"> <i class="fab fa-tiktok"></i> </a> <a href="https://www.instagram.com/gubukmediadaarunnajah_/" class="social-link" target="_blank" rel="noopener" title="Instagram"> <i class="fab fa-instagram"></i> </a>
+        </div>
+       </div>
+       <div class="kontak-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.2!2d111.9!3d-7.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMCcwLjAiUyAxMTHCsDU0JzAuMCJF!5e0!3m2!1sid!2sid!4v1234567890" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+       </div>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="footer">
+     <div class="footer-grid">
+      <div class="footer-brand">
+       <div class="footer-logo"><img src="https://i.imgur.com/QLzusTH.png" alt="Logo LPQ Daarun Najah" loading="lazy" onerror="this.style.background='#2E7D32'; this.style.borderRadius='50%'; this.alt='Logo';">
+        <h3>LPQ <span>Daarun Najah</span></h3>
+       </div>
+       <p>Lembaga Pendidikan Al-Qur'an yang berkomitmen mendidik generasi Qur'ani yang berakhlak mulia dan cinta Al-Qur'an.</p>
+       <div class="footer-social"><a href="https://wa.me/6285608569353" target="_blank" rel="noopener" title="WhatsApp"> <i class="fab fa-whatsapp"></i> </a> <a href="https://youtube.com/@gubukmediadaarunnajah?si=S2wOFfBnjEi8Xo-h" target="_blank" rel="noopener" title="YouTube"> <i class="fab fa-youtube"></i> </a> <a href="https://www.tiktok.com/@gubukmediadaarunnajah_?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" title="TikTok"> <i class="fab fa-tiktok"></i> </a> <a href="https://www.instagram.com/gubukmediadaarunnajah_/" target="_blank" rel="noopener" title="Instagram"> <i class="fab fa-instagram"></i> </a>
+       </div>
+      </div>
+      <div class="footer-links">
+       <h4>Quick Links</h4>
+       <ul>
+        <li><a href="#beranda"><i class="fas fa-angle-right"></i> Beranda</a></li>
+        <li><a href="#profil"><i class="fas fa-angle-right"></i> Profil</a></li>
+        <li><a href="#visi-misi"><i class="fas fa-angle-right"></i> Visi &amp; Misi</a></li>
+        <li><a href="#program"><i class="fas fa-angle-right"></i> Program</a></li>
+        <li><a href="https://forms.gle/5CtwniG2YDLBnw5W9" target="_blank" rel="noopener"><i class="fas fa-angle-right"></i> Pendaftaran</a></li>
+       </ul>
+      </div>
+      <div class="footer-contact">
+       <h4>Kontak</h4>
+       <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span>Dusun Tawun, Desa Kumpulrejo, Kec. Bangilan, Kab. Tuban</span>
+       </div>
+       <div class="footer-contact-item"><i class="fab fa-whatsapp"></i> <span>WhatsApp: <a href="https://wa.me/6285608569353" target="_blank" rel="noopener" style="color: #C9A227;">Hubungi Kami</a></span>
+       </div>
+       <div class="footer-contact-item"><i class="fas fa-envelope"></i> <span>daarunnajahkumpulrejo@gmail.com</span>
+       </div>
+      </div>
+     </div>
+     <div class="footer-bottom">
+      <p>© 2026 LPQ Daarun Najah. All Rights Reserved.</p>
+	  <p>Official Website — Developed & Designed by Ainun Na'im.</p>
+     </div>
+    </footer>
+   </main>
+   <div class="floating-wa"><a href="https://wa.me/6285608569353" target="_blank" rel="noopener" title="Chat via WhatsApp"> <i class="fab fa-whatsapp"></i> </a>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: 'LPQ Daarun Najah',
+            hero_subtitle: 'Mendidik Generasi Qur\'ani'
+        };
+        
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const menuItems = document.querySelectorAll('.menu-item[data-section]');
+        
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    const title = document.getElementById('hero-title');
+                    const subtitle = document.getElementById('hero-subtitle');
+                    
+                    if (title && config.site_title) {
+                        title.innerHTML = config.site_title.replace('Daarun Najah', '<span>Daarun Najah</span>');
+                    }
+                    if (subtitle && config.hero_subtitle) {
+                        subtitle.textContent = config.hero_subtitle;
+                    }
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['site_title', config.site_title || defaultConfig.site_title],
+                    ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle]
+                ])
+            });
+        }
+        
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('show');
+        }
+        
+        menuToggle.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+        
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                const target = document.getElementById(section);
+                
+                menuItems.forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+                
+                if (window.innerWidth <= 1024) {
+                    toggleSidebar();
+                }
+                
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Gallery Filter
+        document.querySelectorAll('.gallery-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.gallery-filter').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-filter') === filter) {
+                        item.classList.remove('hidden');
+                        item.style.display = 'flex';
+                    } else {
+                        item.classList.add('hidden');
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        const sections = document.querySelectorAll('section[id]');
+        
+        function updateActiveMenu() {
+            const scrollPos = window.scrollY + 200;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    menuItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('data-section') === sectionId) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveMenu);
+        
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in, .card, .program-card, .pengajar-card, .gallery-item');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        document.querySelectorAll('.fade-in, .card, .program-card, .pengajar-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024) {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('show');
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce51b0b07bef936',t:'MTc3MTE2MTY1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
